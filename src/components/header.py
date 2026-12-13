@@ -1,13 +1,28 @@
 import streamlit as st
 
 
-def header_home():
+def brand_logo():
+    st.markdown("""
+        <div class="brand">
+            <div class="brand-logo">🎓</div>
+            <div class="brand-name">SNAP<br>CLASS</div>
+        </div>
+    """, unsafe_allow_html=True)
 
-    logo_url = "https://i.ibb.co/YTYGn5qV/logo.png"
 
-    st.markdown(f"""
-    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:30px; margin-top:30px">
-        <img src='{logo_url}' style='height:100px;' />
-        <h1 style='text-align:center; color:#E0E3FF'>SNAP <br/> CLASS<h1/>
-    </div>
-              """, unsafe_allow_html=True)
+def header_dashboard(show_back=True):
+    # dashboard pages show only the logo (they have their own Logout button)
+    if not show_back:
+        brand_logo()
+        return
+
+    col1, col2 = st.columns([3, 2], vertical_alignment="center")
+
+    with col1:
+        brand_logo()
+
+    with col2:
+        if st.button("Go back to Home", key="go_home", type="secondary",
+                     icon=":material/arrow_back:"):
+            st.session_state['login_type'] = None
+            st.rerun()

@@ -1,165 +1,186 @@
 import streamlit as st
 
-def style_background_home():
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
 
-    st.markdown("""
-        <style>
-                .stApp {
-                    background: #5865F2 !important; 
-                }
+header[data-testid="stHeader"], footer { display: none; }
+.block-container { padding-top: 2rem; max-width: 720px; }
 
-                .stApp div[data-testid="stColumn"]{
-                    background-color:#E0E3FF !important;
-                    padding:2.5rem !important;
-                    border-radius: 5rem !important;
-                    }
+/* headings */
+.page-title {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: 34px; color: #111; text-align: center; margin: 10px 0 30px 0;
+}
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo {
+    width:90px; height:90px; background:#FFFC00; border:4px solid #000;
+    border-radius:22px; display:flex; align-items:center; justify-content:center;
+    font-size:50px;
+}
+.brand-name {
+    font-family:'Dela Gothic One', sans-serif; font-size:44px;
+    line-height:0.9; color:#5865F2; letter-spacing:1px;
+    -webkit-text-stroke: 2px #5865F2;      /* extra bold */
+    text-shadow: 3px 3px 0 #3b45c4;
+}
 
-        </style>
+/* labels (Enter username, Enter name ...) */
+div[data-testid="stTextInput"] label p {
+    color: #111 !important;
+    font-weight: 600;
+}
 
+/* input box */
+div[data-baseweb="input"], div[data-baseweb="base-input"] {
+    background: #eef0fb !important;
+    border: 1px solid #c9ccf2 !important;
+    border-radius: 8px;
+}
 
+/* typed text ar placeholder */
+div[data-testid="stTextInput"] input {
+    background: #eef0fb !important;
+    color: #111 !important;
+    caret-color: #111;
+}
+div[data-testid="stTextInput"] input::placeholder {
+    color: #7a7f9a !important;
+    opacity: 1;
+}
 
-                """
-             ,unsafe_allow_html=True)
+/* password eye button */
+div[data-testid="stTextInput"] button {
+    background: #5865F2 !important;
+    color: #fff !important;
+    border-radius: 50%;
+}
+div[data-testid="stTextInput"] button svg { fill: #fff; color: #fff; }
 
+/* buttons (all) */
+div.stButton > button {
+    border-radius: 30px; padding: 10px 22px; border: none;
+    color: #fff; font-weight: 700; width: 100%;
+}
+/* blue = primary */
+div.stButton > button[kind="primary"] { background:#5865F2; }
+div.stButton > button[kind="primary"]:hover { background:#3b45c4; color:#fff; }
+/* pink = secondary */
+div.stButton > button[kind="secondary"] { background:#ec4899; }
+div.stButton > button[kind="secondary"]:hover { background:#be2f78; color:#fff; }
 
-def style_background_dashboard():
+/* camera */
+div[data-testid="stCameraInput"] label p { color:#111 !important; font-weight:600; }
+div[data-testid="stCameraInput"] button {
+    background:#5865F2 !important; color:#fff !important;
+    border-radius:30px; border:none; font-weight:700;
+}
+/* audio recorder */
+div[data-testid="stAudioInput"] label p { color:#111 !important; font-weight:600; }
+div[data-testid="stAudioInput"] > div { background:#eef0fb !important; border-radius:12px; }
+div[data-testid="stAudioInput"] button {
+    background:#5865F2 !important; color:#fff !important;
+    border-radius:50%; border:none;
+}
+div[data-testid="stAudioInput"] button svg { fill:#fff; color:#fff; }
 
-    st.markdown("""
-        <style>
-                .stApp {
-                    background: #E0E3FF !important; 
-                }
+/* register box + headings inside it */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px; border: 1px solid #c9ccf2;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] h2 {
+    font-family: 'Dela Gothic One', sans-serif; color:#111; font-size:34px;
+}
+div[data-testid="stVerticalBlockBorderWrapper"] h3 { color:#111; }
+/* dark pill = inactive tab */
+div.stButton > button[kind="tertiary"] { background:#111; color:#fff; }
+div.stButton > button[kind="tertiary"]:hover { background:#333; color:#fff; }
+/* page headings (Manage Subjects, Take AI Attendance ...) */
+h2 {
+    font-family: 'Dela Gothic One', sans-serif !important;
+    color: #111 !important; font-size: 34px !important; line-height: 1.05 !important;
+}
 
-        </style>
-
-
-
-                """
-             ,unsafe_allow_html=True)
-
-
-
-
+/* share-code button keeps its own width (not full width) */
+div[class*="st-key-share_"] button { width: auto !important; }
+/* ---- pop-up dialogs ---- */
+div[role="dialog"] { background: #fff !important; }
+div[role="dialog"] h2 {
+    font-family: inherit !important; font-size: 1.6rem !important;
+    font-weight: 700 !important; line-height: 1.3 !important;
+}
+.dialog-heading {
+    font-family: 'Dela Gothic One', sans-serif;
+    font-size: 36px; line-height: 1.05; color: #1b1b2f; margin: 18px 0 14px 0;
+}
+div[role="dialog"] button[aria-label="Close"] {
+    background: #5865F2 !important; color: #fff !important;
+    border-radius: 20px !important; width: 50px; height: 30px;
+}
+div[role="dialog"] button[aria-label="Close"] svg { fill: #fff; color: #fff; }
+div[role="dialog"] h3 { color: #1b1b2f !important; }
+</style>
+"""
 
 
 def style_base_layout():
-
-    st.markdown("""
-        <style>
-
-         
-         @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Mozilla+Headline:wght@200..700&family=Oswald:wght@200..700&family=Outfit:wght@100..900&display=swap');
-         @import url('https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Outfit:wght@100..900&display=swap');
-
-            #MainMenu, footer, header {
-                visibility: hidden;
-            } 
-        
-
-                .block-container {
-                    padding-top:1.5rem !important;
-                }
+    """Shared styles (fonts, inputs, buttons ...) without any page background."""
+    st.markdown(CSS, unsafe_allow_html=True)
 
 
-                h1 {
-                    font-family: 'Climate Crisis', sans-serif !important;
-                    font-size: 3.5rem !important;
-                    line-height:1.1 !important;
-                    margin-bottom:0rem !important;
-                    color: #FF10F0 !important;
-                }
+def style_background_dashboard():
+    """Light lavender background (login / register / dashboard pages)."""
+    st.markdown("<style>.stApp { background: #dfe1fb; }</style>", unsafe_allow_html=True)
 
 
-                h2 {
-                                    font-family: 'Oswald', sans-serif !important;
-                                    font-size: 2rem !important;
-                                    line-height:0.9 !important;
-                                    margin-bottom:0rem !important;
-                                    color: #FF10F0 !important;
-                                }
+HOME_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
 
-                h3, h4, p {
-                    font-family: 'Oswald', sans-serif;
-                }
+.stApp { background: #5865F2; }
+.block-container { max-width: 900px !important; padding-top: 3rem !important; }
 
-                button{
-                                    border-radius: 1.rem !important;
-                                    color: white !important;
-                                    padding: 10px 20px !important;
-                                    border: none !important;
-                                    transition: transform 0.25s erase-in-out !important;
-                                    background: #5865F2 !important;
-                                }
+/* hide the little link icon next to headings */
+[data-testid="stHeaderActionElements"] { display: none !important; }
 
-                button[kind="secondary"]{
-                    border-radius: 1.rem !important;
-                    color: white !important;
-                    padding: 10px 20px !important;
-                    border: none !important;
-                    transition: transform 0.25s erase-in-out !important;
-                    background: #EB459E !important;
-                }
+/* SNAP CLASS title */
+h1 {
+    font-family: 'Dela Gothic One', sans-serif !important;
+    color: #fff !important; text-align: center;
+    font-size: 72px !important; line-height: 0.95 !important;
+    text-shadow: 4px 4px 0 #3b45c4;
+    padding: 10px 0 40px 0 !important;
+}
 
-                button[kind="tertiary"]{
-                                    border-radius: 1.rem !important;
-                                    color: white !important;
-                                    padding: 10px 20px !important;
-                                    border: none !important;
-                                    transition: transform 0.25s erase-in-out !important;
-                                    background: black !important;
-                                }
-
-
-                button:hover{
-                    transform:scale(1.05)
-                    }   
-        </style>
+/* Student / Teacher cards = every column that holds a button */
+div[data-testid="stColumn"]:has(button) {
+    background: #dfe1fb;
+    border-radius: 60px;
+    padding: 40px 34px;
+}
+div[data-testid="stColumn"]:has(button) h2,
+div[data-testid="stColumn"]:has(button) h3 {
+    font-family: 'Dela Gothic One', sans-serif !important;
+    color: #111 !important; font-size: 34px !important; line-height: 1.05;
+}
+div[data-testid="stColumn"]:has(button) button {
+    background: #5865F2 !important; color: #fff !important;
+    border: none; border-radius: 30px; font-weight: 700; width: auto;
+    padding: 8px 22px;
+}
+div[data-testid="stColumn"]:has(button) button:hover {
+    background: #3b45c4 !important; color: #fff !important;
+}
+</style>
+"""
 
 
-
-                """
-             ,unsafe_allow_html=True)
-
-
-# import streamlit as st
+def style_background_home():
+    """Blue background + card/title styling (home page)."""
+    st.markdown(HOME_CSS, unsafe_allow_html=True)
 
 
-# def style_background_home():
-
-#     st.markdown("""
-#         <style>
-#             .stApp {
-#                 background: #5865F2 !important;
-#             }
-#         </style>
-#     """, unsafe_allow_html=True)
-
-
-# def style_background_dashboard():
-
-#     st.markdown("""
-#         <style>
-#             .stApp {
-#                 background: #E0E3FF !important;
-#             }
-#         </style>
-#     """, unsafe_allow_html=True)
-
-
-# def style_base_layout():
-
-#     st.markdown("""
-#         <style>
-
-#         @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Outfit:wght@100..900&display=swap');
-
-#         h1, h2, h3,
-#         [data-testid="stMarkdownContainer"] h1,
-#         [data-testid="stMarkdownContainer"] h2 {
-#             font-family: 'Oswald', sans-serif !important;
-#             color: #E0E3FF !important;
-#             font-weight: 700 !important;
-#         }
-
-#         </style>
-#     """, unsafe_allow_html=True)
+def apply_base_style():
+    """Shared styles + lavender background (used by teacher/student screens)."""
+    style_base_layout()
+    style_background_dashboard()

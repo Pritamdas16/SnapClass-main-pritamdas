@@ -1,14 +1,4 @@
-.env
-.vscode
-
-
-*.pyc
-__pycache__/
-
+﻿.streamlit/secrets.toml
 venv/
-
-.streamlit/
-
-dist/
-
-.streamlit/secrets.toml
+__pycache__/
+*.pyc
